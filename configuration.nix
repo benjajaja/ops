@@ -353,6 +353,21 @@ in {
     };
     virtualHosts = {
       # public
+      "carcelera.com" = {
+        extraConfig = ''
+          handle /presskit {
+            redir * /presskit/ 308
+          }
+          handle /presskit/* {
+            root * ${./presskit}
+            uri strip_prefix /presskit
+            file_server
+          }
+          handle {
+            redir https://store.steampowered.com/app/4929080/Carcelera/ 302
+          }
+        '';
+      };
       "qdice.wtf" = {
         extraConfig = ''
           handle / {
