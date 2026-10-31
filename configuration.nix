@@ -353,21 +353,6 @@ in {
     };
     virtualHosts = {
       # public
-      "carcelera.com" = {
-        extraConfig = ''
-          handle /presskit {
-            redir * /presskit/ 308
-          }
-          handle /presskit/* {
-            root * ${./presskit}
-            uri strip_prefix /presskit
-            file_server
-          }
-          handle {
-            redir https://store.steampowered.com/app/4929080/Carcelera/ 302
-          }
-        '';
-      };
       "qdice.wtf" = {
         extraConfig = ''
           handle / {
@@ -377,6 +362,11 @@ ${builtins.readFile ./landing.html}
 HTML
           }
           redir /carcelera-feedback* https://forms.gle/hPk4ycDaB6vxDste8 302
+          redir /carcelera-presskit /carcelera-presskit/ 308
+          handle_path /carcelera-presskit/* {
+            root * ${./presskit}
+            file_server
+          }
           handle_path /.well-known/matrix/server {
             header Content-Type application/json
             header Access-Control-Allow-Origin *
