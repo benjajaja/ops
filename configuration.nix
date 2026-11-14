@@ -361,12 +361,13 @@ in {
 ${builtins.readFile ./landing.html}
 HTML
           }
-          redir /carcelera-feedback* https://forms.gle/hPk4ycDaB6vxDste8 302
+          redir /carcelera-feedback* https://tally.so/r/aOeEj9 302
           redir /carcelera-presskit /carcelera-presskit/ 308
           handle_path /carcelera-presskit/* {
             root * ${./presskit}
             file_server
           }
+          redir /carcelera-video https://www.youtube.com/watch?v=b8GljyXIWQk 308
           handle_path /.well-known/matrix/server {
             header Content-Type application/json
             header Access-Control-Allow-Origin *
