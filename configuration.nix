@@ -36,7 +36,7 @@ in {
   # =========================================================================
   #      Base NixOS Configuration
   # =========================================================================
-  # nix run nixpkgs#colmena apply -- --impure
+  # colmena apply --impure
 
   nixpkgs.overlays = [
     (_: _: {

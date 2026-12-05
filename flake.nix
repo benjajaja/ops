@@ -13,6 +13,7 @@
   };
 
   outputs = {
+    self,
     nixpkgs,
     nixpkgs-unstable,
     opifan,
@@ -65,6 +66,12 @@
     };
 
   in {
+    # TODO: replace with nixpkgs.legacyPackages.${localSystem}.colmena.lib.makeHive self.colmena
+    # once nixpkgs includes https://github.com/NixOS/nixpkgs/pull/597178
+    colmenaHive = import "${nixpkgs.legacyPackages.${localSystem}.colmena.src}/src/nix/hive/eval.nix" {
+      rawHive = self.colmena;
+      hermetic = true;
+    };
     colmena = {
       meta = {
         nixpkgs = import nixpkgs {
