@@ -20,19 +20,18 @@ in
     ${pkgs.rsync}/bin/rsync -a --delete --mkpath /srv/photos/ ${backupDir}/immich/photos/
     
     echo "Backing up Matrix Synapse secrets..."
-    ${pkgs.rsync}/bin/rsync -av --delete --mkpath /var/lib/matrix-synapse/secrets ${backupDir}/matrix/secrets/
+    ${pkgs.rsync}/bin/rsync -a --delete --mkpath /var/lib/matrix-synapse/secrets/ ${backupDir}/matrix/secrets/
 
-    echo "Backing up Matrix Synapse database..."
-    ${pkgs.sqlite}/bin/sqlite3 /var/lib/matrix-synapse/homeserver.db ".backup ${backupDir}/matrix/homeserver.db"
-    chown matrix-synapse:matrix-synapse ${backupDir}/matrix/homeserver.db
-    chmod 600 ${backupDir}/matrix/homeserver.db
-    
+    echo "Backing up Matrix Synapse database (postgres)..."
+    mkdir -p ${backupDir}/matrix
+    ${pkgs.util-linux}/bin/runuser -u postgres -- ${pkgs.postgresql_15}/bin/pg_dump -Fc synapse > ${backupDir}/matrix/synapse.dump.tmp
+    mv ${backupDir}/matrix/synapse.dump.tmp ${backupDir}/matrix/synapse.dump
+    chmod 600 ${backupDir}/matrix/synapse.dump
+    rm -f ${backupDir}/matrix/homeserver.db  # stale empty sqlite file
+
     echo "Backing up Matrix Synapse media_store (quiet)..."
-    ${pkgs.rsync}/bin/rsync -a --delete --mkpath /var/lib/matrix-synapse/media_store ${backupDir}/matrix/media_store/
-    
-    echo "Backing up Matrix Synapse media_store (quiet)..."
-    ${pkgs.rsync}/bin/rsync -a --delete --mkpath /var/lib/matrix-synapse/media_store ${backupDir}/matrix/media_store/
-    
+    ${pkgs.rsync}/bin/rsync -a --delete --mkpath /var/lib/matrix-synapse/media_store/ ${backupDir}/matrix/media_store/
+
     echo "Backup sync completed successfully at $(date)"
   '';
   serviceConfig = {
