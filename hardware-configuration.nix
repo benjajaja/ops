@@ -84,11 +84,12 @@
     options = ["nofail"];
   };
 
-  fileSystems."/srv/sdd2" = {
-    device = "/dev/disk/by-uuid/722C54791642E0EB";
-    fsType = "ntfs";
-    options = ["nofail"];
-  };
+  # Disabled until sdb1 is reformatted as ext4 (new UUID needed).
+  # fileSystems."/srv/sdd2" = {
+  #   device = "/dev/disk/by-uuid/722C54791642E0EB";
+  #   fsType = "ntfs";
+  #   options = ["nofail"];
+  # };
 
   # We're running on an NVMe.
   swapDevices = [
