@@ -349,7 +349,7 @@ in {
     enable = true;
     package = pkgs.caddy.withPlugins {
       plugins = [ "github.com/caddy-dns/porkbun@v0.3.1" ];
-      hash = "sha256-JtzeWz9GdW/+1Qft5nU9diPkFQvPGxQkgR8n8w+ryoI=";
+      hash = "sha256-YwOZ6e/k4kHk1b88MOejEr0Oa610ogeGPZc0QJxfek8=";
     };
     virtualHosts = {
       # public
@@ -504,7 +504,6 @@ HTML
 
   services.home-assistant = {
     enable = true;
-    openFirewall = false;
     config = {
       homeassistant = {
         name = "Home";
